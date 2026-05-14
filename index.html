@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sunny Coast Plumbing — 24/7 Gold Coast Plumbers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B2545;
+    --navy-2:#102E5B;
+    --navy-ink:#0A1A33;
+    --yellow:#FFC93C;
+    --yellow-soft:#FFE9A3;
+    --paper:#FAFAF7;
+    --paper-2:#F2F3F0;
+    --line:#E5E6E2;
+    --muted:#5C667A;
+    --white:#fff;
+    --max:1240px;
+    --r-sm:8px;
+    --r:14px;
+    --r-lg:24px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Inter",system-ui,-apple-system,sans-serif;
+    color:var(--navy-ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    line-height:1.55;
+  }
+  h1,h2,h3,h4{font-family:"Archivo",sans-serif;letter-spacing:-0.02em;line-height:1.04;margin:0;color:var(--navy)}
+  h1{font-weight:900}
+  h2{font-weight:800}
+  h3{font-weight:700;letter-spacing:-0.01em}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--navy);
+    display:inline-flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--yellow);display:block}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,250,247,.85);
+    backdrop-filter:saturate(140%) blur(10px);
+    -webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{
+    display:flex;align-items:center;justify-content:space-between;
+    height:72px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Archivo";font-weight:800;color:var(--navy);font-size:18px;letter-spacing:-0.01em}
+  .brand .drop{
+    width:28px;height:28px;border-radius:50% 50% 50% 0;
+    background:var(--navy);
+    transform:rotate(-45deg);
+    position:relative;
+    box-shadow:inset -3px 3px 0 rgba(255,255,255,.08);
+    flex:0 0 28px;
+  }
+  .brand .drop::after{
+    content:"";position:absolute;
+    inset:auto 6px 6px auto;
+    width:8px;height:8px;border-radius:50%;
+    background:var(--yellow);
+  }
+  .nav-cta{display:flex;align-items:center;gap:18px}
+  .nav-phone{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:600;color:var(--navy);font-size:15px;
+  }
+  .nav-phone svg{width:16px;height:16px}
+  .nav-links{display:flex;gap:28px;font-size:14px;font-weight:500;color:var(--navy)}
+  .nav-links a{position:relative;padding:6px 0}
+  .nav-links a:hover{color:var(--navy-2)}
+  .nav-links a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--yellow)}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:"Archivo";font-weight:700;font-size:14px;
+    padding:12px 18px;border-radius:999px;
+    border:1.5px solid transparent;
+    transition:transform .15s ease, background .15s ease, color .15s ease, border-color .15s ease;
+    cursor:pointer;letter-spacing:0.01em;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--yellow);color:var(--navy);border-color:var(--yellow)}
+  .btn-primary:hover{background:#FFD662;border-color:#FFD662}
+  .btn-dark{background:var(--navy);color:var(--white);border-color:var(--navy)}
+  .btn-dark:hover{background:var(--navy-2)}
+  .btn-ghost{background:transparent;color:var(--navy);border-color:rgba(11,37,69,.25)}
+  .btn-ghost:hover{border-color:var(--navy)}
+  .btn-lg{padding:16px 24px;font-size:15px}
+
+  .hamburger{display:none;background:none;border:0;padding:6px;cursor:pointer}
+  .hamburger span{display:block;width:22px;height:2px;background:var(--navy);margin:5px 0}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:64px 0 96px;
+    overflow:hidden;
+  }
+  .hero::before{
+    /* faint coastal sun */
+    content:"";
+    position:absolute;
+    right:-160px;top:-160px;
+    width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle at 50% 50%,rgba(255,201,60,.22),rgba(255,201,60,0) 60%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(40px, 6.4vw, 84px);
+    margin:18px 0 22px;
+  }
+  .hero h1 .underline{
+    background:linear-gradient(transparent 65%, var(--yellow) 65%, var(--yellow) 92%, transparent 92%);
+    padding:0 6px;
+  }
+  .hero-sub{
+    font-size:clamp(16px,1.15vw,18px);
+    color:var(--muted);max-width:520px;margin-bottom:28px;
+  }
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+  .hero-meta{
+    display:flex;align-items:center;gap:22px;flex-wrap:wrap;
+    font-size:13px;color:var(--muted);
+  }
+  .hero-meta .dot{width:6px;height:6px;border-radius:50%;background:var(--yellow);display:inline-block;margin-right:8px;vertical-align:2px}
+  .hero-meta strong{color:var(--navy);font-weight:600}
+
+  /* image card */
+  .photo{
+    position:relative;border-radius:var(--r-lg);overflow:hidden;
+    aspect-ratio: 4/5;
+    background:
+      repeating-linear-gradient(135deg, #DEE2E0 0 12px, #D4D8D6 12px 24px);
+    border:1px solid var(--line);
+  }
+  .photo img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    display:block;
+  }
+  .photo .label{
+    position:absolute;left:14px;top:14px;z-index:2;
+    font-family:"JetBrains Mono",monospace;font-size:11px;
+    color:var(--navy);background:rgba(255,255,255,.85);
+    padding:6px 10px;border-radius:999px;border:1px solid var(--line);
+  }
+  .photo .badge-card{
+    position:absolute;left:20px;bottom:20px;right:20px;
+    background:var(--white);border-radius:14px;
+    padding:14px 16px;display:flex;align-items:center;gap:14px;
+    border:1px solid var(--line);
+    box-shadow:0 10px 30px rgba(10,26,51,.08);
+  }
+  .badge-card .avatar{
+    width:42px;height:42px;border-radius:50%;flex:0 0 42px;
+    background:var(--navy);color:var(--yellow);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Archivo";font-weight:800;font-size:14px;
+  }
+  .badge-card .meta{font-size:12px;color:var(--muted);line-height:1.4}
+  .badge-card .meta b{display:block;color:var(--navy);font-size:14px;font-weight:700}
+  .badge-card .stars{margin-left:auto;color:var(--yellow);font-size:14px;letter-spacing:2px}
+
+  .hero-strip{
+    margin-top:64px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+    padding:18px 22px;background:var(--navy);color:#fff;border-radius:18px;
+    flex-wrap:wrap;
+  }
+  .hero-strip .item{display:flex;align-items:center;gap:10px;font-size:13px;color:#D7DEEA}
+  .hero-strip .item strong{color:#fff;font-family:"Archivo";font-weight:700}
+  .hero-strip .item svg{width:16px;height:16px;color:var(--yellow)}
+
+  /* ---------- TRUST ---------- */
+  .section{padding:96px 0}
+  .section-head{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:48px;flex-wrap:wrap}
+  .section-head h2{font-size:clamp(32px,4.4vw,52px);max-width:680px}
+  .section-head p{color:var(--muted);max-width:380px}
+
+  .trust-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+  }
+  .trust{
+    background:var(--white);border:1px solid var(--line);border-radius:18px;
+    padding:28px 24px;position:relative;overflow:hidden;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .trust:hover{transform:translateY(-3px);box-shadow:0 18px 40px -20px rgba(10,26,51,.18)}
+  .trust .ico{
+    width:48px;height:48px;border-radius:12px;
+    background:var(--yellow-soft);color:var(--navy);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:18px;
+  }
+  .trust h3{font-size:18px;margin-bottom:6px}
+  .trust p{font-size:14px;color:var(--muted)}
+  .trust::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--yellow);
+    transform:scaleX(0);transform-origin:left center;transition:transform .25s ease;
+  }
+  .trust:hover::after{transform:scaleX(1)}
+
+  /* ---------- SERVICES ---------- */
+  .services{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .svc-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+  }
+  .svc{
+    background:var(--white);border-radius:18px;padding:32px 28px;
+    border:1px solid var(--line);
+    display:flex;flex-direction:column;gap:14px;
+    position:relative;min-height:240px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .svc:hover{transform:translateY(-3px);box-shadow:0 18px 40px -20px rgba(10,26,51,.18)}
+  .svc .ico{
+    width:56px;height:56px;border-radius:14px;
+    background:var(--navy);color:var(--yellow);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .svc h3{font-size:20px}
+  .svc p{font-size:14.5px;color:var(--muted)}
+  .svc .arrow{
+    margin-top:auto;display:inline-flex;align-items:center;gap:8px;
+    font-family:"Archivo";font-weight:700;font-size:13px;color:var(--navy);
+  }
+  .svc .arrow svg{width:14px;height:14px;transition:transform .2s ease}
+  .svc:hover .arrow svg{transform:translateX(4px)}
+  .svc .num{
+    position:absolute;top:22px;right:24px;
+    font-family:"JetBrains Mono",monospace;font-size:11px;color:#A6ADB8;
+  }
+
+  /* ---------- AREAS ---------- */
+  .areas-grid{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;
+  }
+  .area-list{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+  }
+  .area{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 22px;border-radius:14px;background:var(--white);
+    border:1px solid var(--line);
+    transition:transform .15s ease, border-color .15s ease;
+  }
+  .area:hover{transform:translateX(4px);border-color:var(--navy)}
+  .area .name{font-family:"Archivo";font-weight:700;font-size:17px;color:var(--navy)}
+  .area .tag{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted)}
+  .area .pin{
+    width:32px;height:32px;border-radius:50%;
+    background:var(--yellow);color:var(--navy);
+    display:flex;align-items:center;justify-content:center;flex:0 0 32px;
+    margin-right:14px;
+  }
+  .area-left{display:flex;align-items:center}
+  .area-foot{margin-top:18px;font-size:13px;color:var(--muted)}
+  .area-foot a{color:var(--navy);font-weight:600;border-bottom:2px solid var(--yellow)}
+
+  /* workshop banner */
+  .workshop{
+    position:relative;overflow:hidden;border-radius:22px;
+    aspect-ratio: 16/6;
+    background:
+      repeating-linear-gradient(135deg, #DEE2E0 0 12px, #D4D8D6 12px 24px);
+    border:1px solid var(--line);
+    margin-bottom:48px;
+  }
+  .workshop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .workshop::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg, rgba(11,37,69,.65) 0%, rgba(11,37,69,.20) 55%, transparent 100%);
+  }
+  .workshop .ws-meta{
+    position:absolute;left:32px;bottom:28px;right:32px;color:#fff;z-index:2;
+    display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  }
+  .workshop .ws-meta h3{color:#fff;font-size:clamp(20px,2.2vw,28px);max-width:520px;line-height:1.15}
+  .workshop .ws-tag{
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--yellow);background:rgba(11,37,69,.55);padding:8px 12px;border-radius:999px;
+    border:1px solid rgba(255,201,60,.4);
+  }
+
+  /* team card */
+  .team-row{
+    display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center;
+    margin-top:64px;padding-top:64px;border-top:1px solid var(--line);
+  }
+  .team-photo{
+    position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/4.6;
+    background:repeating-linear-gradient(135deg, #DEE2E0 0 12px, #D4D8D6 12px 24px);
+    border:1px solid var(--line);
+  }
+  .team-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .team-photo .tp-badge{
+    position:absolute;left:18px;top:18px;
+    background:var(--yellow);color:var(--navy);
+    font-family:"Archivo";font-weight:800;font-size:12px;
+    padding:6px 12px;border-radius:999px;letter-spacing:0.02em;
+  }
+  .team-copy h3{font-size:clamp(26px,3.2vw,38px);margin-bottom:14px}
+  .team-copy p{color:var(--muted);font-size:15.5px;max-width:520px;margin-bottom:10px}
+  .team-sig{
+    margin-top:18px;display:flex;align-items:center;gap:14px;
+    font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);
+  }
+  .team-sig .div{width:30px;height:1px;background:var(--navy);opacity:.4}
+
+  /* google maps iframe wrap */
+  .map-frame{
+    position:relative;aspect-ratio:1/1.05;border-radius:24px;overflow:hidden;
+    border:1px solid var(--line);background:var(--navy);
+  }
+  .map-frame iframe{width:100%;height:100%;border:0;display:block;filter:saturate(1.05) contrast(1.02)}
+  .map-frame .map-hat{
+    position:absolute;left:18px;top:18px;z-index:2;
+    display:flex;align-items:center;gap:10px;
+    background:rgba(11,37,69,.92);color:#fff;
+    padding:10px 14px;border-radius:999px;
+    font-family:"Archivo";font-weight:700;font-size:13px;
+    border:1px solid rgba(255,201,60,.5);
+  }
+  .map-frame .map-hat .ball{
+    width:10px;height:10px;border-radius:50%;background:var(--yellow);
+    box-shadow:0 0 0 4px rgba(255,201,60,.25);
+  }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .tst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .tst{
+    background:var(--white);border:1px solid var(--line);border-radius:18px;
+    padding:30px 28px;display:flex;flex-direction:column;gap:18px;
+    position:relative;
+  }
+  .tst .qmark{
+    font-family:"Archivo";font-weight:900;font-size:56px;line-height:.7;
+    color:var(--yellow);
+  }
+  .tst .stars{color:var(--yellow);letter-spacing:3px;font-size:14px}
+  .tst blockquote{
+    margin:0;font-size:17px;line-height:1.55;color:var(--navy-ink);
+    font-family:"Archivo";font-weight:500;letter-spacing:-0.005em;
+  }
+  .tst .who{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
+  .tst .who .av{
+    width:40px;height:40px;border-radius:50%;
+    background:var(--navy);color:var(--yellow);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Archivo";font-weight:800;font-size:14px;flex:0 0 40px;
+    overflow:hidden;
+  }
+  .tst .who .av img{width:100%;height:100%;object-fit:cover;display:block}
+  .tst .who .nm{font-weight:700;color:var(--navy);font-size:14px}
+  .tst .who .sb{font-size:12px;color:var(--muted)}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--navy);color:#fff;border-radius:0}
+  .contact h2{color:#fff}
+  .contact .eyebrow{color:#fff}
+  .contact .eyebrow::before{background:var(--yellow)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start}
+  .contact-left p{color:#B6C2DA;font-size:15.5px;max-width:420px;margin-top:18px}
+  .phone-block{
+    margin-top:36px;padding:28px;border-radius:18px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.10);
+  }
+  .phone-block .ph-label{
+    font-family:"JetBrains Mono",monospace;font-size:11px;
+    color:var(--yellow);letter-spacing:0.2em;text-transform:uppercase;
+  }
+  .phone-block .ph-num{
+    font-family:"Archivo";font-weight:900;font-size:clamp(34px,4.4vw,52px);
+    color:#fff;margin-top:6px;letter-spacing:-0.02em;
+    display:flex;align-items:center;gap:14px;
+  }
+  .phone-block .ph-num .pulse{
+    width:12px;height:12px;border-radius:50%;background:#3ED598;
+    box-shadow:0 0 0 0 rgba(62,213,152,.7);
+    animation:pulse 1.8s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(62,213,152,.6)}
+    70%{box-shadow:0 0 0 14px rgba(62,213,152,0)}
+    100%{box-shadow:0 0 0 0 rgba(62,213,152,0)}
+  }
+  .phone-block .ph-hint{margin-top:8px;font-size:13px;color:#B6C2DA}
+  .phone-block .extras{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+  .pill{
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.08em;
+    padding:6px 12px;border-radius:999px;
+    background:rgba(255,255,255,.06);color:#D7DEEA;border:1px solid rgba(255,255,255,.10);
+  }
+
+  .form{
+    background:#fff;color:var(--navy-ink);
+    padding:32px;border-radius:20px;
+  }
+  .form h3{font-size:22px;margin-bottom:6px}
+  .form .form-sub{color:var(--muted);font-size:14px;margin-bottom:22px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .field label{
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:0.14em;
+    text-transform:uppercase;color:var(--navy);
+  }
+  .field input, .field select, .field textarea{
+    font:inherit;font-size:15px;color:var(--navy-ink);
+    padding:13px 14px;border-radius:10px;border:1.5px solid var(--line);
+    background:var(--paper);transition:border-color .15s ease, background .15s ease;
+    width:100%;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none;border-color:var(--navy);background:#fff;
+  }
+  .field textarea{resize:vertical;min-height:90px}
+  .row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form .submit{width:100%;justify-content:center;margin-top:8px}
+  .form .legal{font-size:11.5px;color:var(--muted);margin-top:12px;text-align:center}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--paper);border-top:1px solid var(--line);
+    padding:48px 0 32px;
+  }
+  .foot-grid{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;align-items:start;
+    margin-bottom:36px;
+  }
+  .foot-grid h4{font-family:"Archivo";font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+  .foot-grid a, .foot-grid li{font-size:14px;color:var(--muted);display:block;padding:3px 0}
+  .foot-grid a:hover{color:var(--navy)}
+  .foot-grid ul{list-style:none;padding:0;margin:0}
+  .foot-blurb{font-size:13.5px;color:var(--muted);margin-top:14px;max-width:280px}
+  .foot-bottom{
+    display:flex;align-items:center;justify-content:space-between;gap:18px;
+    padding-top:22px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--muted);flex-wrap:wrap;
+  }
+  .socials{display:flex;gap:8px}
+  .socials a{
+    width:34px;height:34px;border-radius:50%;
+    border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+    color:var(--navy);transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .socials a:hover{background:var(--navy);color:var(--yellow);border-color:var(--navy)}
+  .socials svg{width:15px;height:15px}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1024px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .photo{aspect-ratio:4/3;max-width:520px}
+    .trust-grid{grid-template-columns:repeat(2,1fr)}
+    .svc-grid{grid-template-columns:repeat(2,1fr)}
+    .areas-grid{grid-template-columns:1fr;gap:40px}
+    .tst-grid{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr;gap:40px}
+    .foot-grid{grid-template-columns:1.2fr 1fr 1fr}
+    .nav-links{display:none}
+    .team-row{grid-template-columns:1fr;gap:32px;margin-top:48px;padding-top:48px}
+    .team-photo{aspect-ratio:4/3;max-width:480px}
+    .workshop{aspect-ratio:16/9}
+  }
+  @media (max-width: 720px){
+    .wrap{padding:0 20px}
+    .section{padding:72px 0}
+    .hero{padding:40px 0 64px}
+    .nav-row{height:64px}
+    .brand{font-size:16px}
+    .brand .drop{width:24px;height:24px}
+    .nav-phone span{display:none}
+    .hero h1{font-size:44px}
+    .hero-strip{flex-direction:column;align-items:flex-start;padding:18px}
+    .hero-strip .item{font-size:12.5px}
+    .section-head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:36px}
+    .trust-grid{grid-template-columns:1fr;gap:12px}
+    .svc-grid{grid-template-columns:1fr}
+    .area-list{grid-template-columns:1fr}
+    .row-2{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:24px}
+    .form{padding:24px}
+    .phone-block{padding:22px}
+    .hero-ctas .btn{flex:1;justify-content:center}
+    .hero-meta{font-size:12.5px;gap:14px}
+    .btn-lg{padding:14px 18px}
+  }
+
+  /* small reveal */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body data-screen-label="Sunny Coast Plumbing — Home">
+
+<!-- =================== NAV =================== -->
+<header class="nav">
+  <div class="wrap nav-row">
+    <a href="#top" class="brand" aria-label="Sunny Coast Plumbing home">
+      <span class="drop" aria-hidden="true"></span>
+      <span>Sunny Coast<br style="display:none">&nbsp;Plumbing</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#areas">Service Areas</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:+61755551234" aria-label="Call us">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>(07) 5555 1234</span>
+      </a>
+      <a href="#contact" class="btn btn-primary">Book Now</a>
+      <button class="hamburger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- =================== HERO =================== -->
+<section id="top" class="hero" data-screen-label="Hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Gold Coast · Licensed Plumbers · Est. 2009</span>
+      <h1>The plumber the&nbsp;Gold Coast <span class="underline">actually rings back.</span></h1>
+      <p class="hero-sub">Burst pipes, blocked drains, dodgy hot water — sorted by a family-run, fully licensed crew that turns up on time, gives you a fixed price, and cleans up after themselves. 24/7, all year round.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary btn-lg">
+          Book a plumber
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="tel:+61755551234" class="btn btn-dark btn-lg">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call 24/7 — (07) 5555 1234
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span><span class="dot"></span><strong>QBCC Lic.</strong> 15 287 442</span>
+        <span><span class="dot"></span><strong>4.9★</strong> from 312 Google reviews</span>
+        <span><span class="dot"></span><strong>Same-day</strong> service available</span>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="photo">
+        <img
+          src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=1200&q=80&auto=format&fit=crop"
+          alt="Friendly Sunny Coast Plumbing technician working under a kitchen sink"
+          loading="eager"
+          onerror="this.style.display='none'; this.parentElement.querySelector('.label').style.display='inline-flex'"
+        >
+        <span class="label" style="display:none">[ photo · friendly plumber on a Gold Coast job · 4:5 ]</span>
+        <div class="badge-card">
+          <div class="avatar">DM</div>
+          <div class="meta">
+            <b>"Fixed our hot water in under an hour"</b>
+            Dave M. · Burleigh Heads
+          </div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="hero-strip">
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><strong>30-min response</strong>&nbsp;in core areas</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4z"/></svg><strong>Fully insured</strong>&nbsp;public liability</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><strong>Free quotes</strong>&nbsp;over the phone</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><strong>Lifetime guarantee</strong>&nbsp;on workmanship</div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== TRUST =================== -->
+<section class="section" data-screen-label="Why Choose Us">
+  <div class="wrap">
+    <div class="workshop">
+      <img
+        src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?w=1800&q=80&auto=format&fit=crop"
+        alt="Plumber's tools and workshop setup"
+        loading="lazy"
+        onerror="this.remove()"
+      >
+      <div class="ws-meta">
+        <h3>Two fully-stocked vans. One workshop in Mermaid Beach. Real people answering the phone.</h3>
+        <span class="ws-tag">— HQ since 2009</span>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Why choose us</span>
+        <h2 style="margin-top:14px">A family-run crew the Gold Coast can rely on.</h2>
+      </div>
+      <p>Two brothers, fifteen years on the tools, and a workshop in Mermaid Beach. No call-centres, no surprise invoices, no mess left behind.</p>
+    </div>
+
+    <div class="trust-grid">
+      <div class="trust">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </div>
+        <h3>Licensed &amp; insured</h3>
+        <p>QBCC-licensed master plumbers with full public liability cover — every job, every time.</p>
+      </div>
+      <div class="trust">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>24/7 emergency</h3>
+        <p>Burst pipe at 2am? A real plumber answers your call — not a voicemail or a holding queue.</p>
+      </div>
+      <div class="trust">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <h3>5-star local</h3>
+        <p>312 Google reviews, 4.9 average. Most jobs come from word of mouth around the coast.</p>
+      </div>
+      <div class="trust">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3>Upfront pricing</h3>
+        <p>Fixed-price quotes before we lift a spanner. The number we say is the number you pay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SERVICES =================== -->
+<section id="services" class="section services" data-screen-label="Services">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">What we do</span>
+        <h2 style="margin-top:14px">From a dripping tap to a full re-pipe.</h2>
+      </div>
+      <p>Residential plumbing across the Gold Coast — diagnosed properly, fixed once, guaranteed for the life of your home.</p>
+    </div>
+
+    <div class="svc-grid">
+      <article class="svc">
+        <span class="num">01 / 06</span>
+        <div class="ico">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 14a3 3 0 0 0 3 3"/></svg>
+        </div>
+        <h3>Hot water systems</h3>
+        <p>Repairs, replacements and upgrades — gas, electric, heat pump and solar. Most jobs done same-day.</p>
+        <span class="arrow">Hot water help <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </article>
+      <article class="svc">
+        <span class="num">02 / 06</span>
+        <div class="ico">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        </div>
+        <h3>Blocked drains</h3>
+        <p>High-pressure jetting and CCTV camera inspections. Tree roots, wipes, grease — gone.</p>
+        <span class="arrow">Clear my drain <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </article>
+      <article class="svc">
+        <span class="num">03 / 06</span>
+        <div class="ico">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h3>Leak detection</h3>
+        <p>Non-invasive thermal &amp; acoustic detection. We find the leak before we cut the wall.</p>
+        <span class="arrow">Find my leak <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </article>
+      <article class="svc">
+        <span class="num">04 / 06</span>
+        <div class="ico">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7l-4 4 4 4M21 12H7M3 4v16"/></svg>
+        </div>
+        <h3>Tap &amp; toilet repairs</h3>
+        <p>Dripping mixers, running cisterns, dodgy washers. The small jobs other plumbers won't take.</p>
+        <span class="arrow">Book a repair <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </article>
+      <article class="svc">
+        <span class="num">05 / 06</span>
+        <div class="ico">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+        </div>
+        <h3>Gas fitting</h3>
+        <p>Cooktops, hot water, BBQ points and leak testing — by a licensed gas fitter, certified compliant.</p>
+        <span class="arrow">Gas enquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </article>
+      <article class="svc">
+        <span class="num">06 / 06</span>
+        <div class="ico">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21V12h6v9"/></svg>
+        </div>
+        <h3>Renovations &amp; new builds</h3>
+        <p>Bathroom &amp; kitchen rough-ins, full re-pipes, and new construction across the coast.</p>
+        <span class="arrow">Talk to us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =================== AREAS =================== -->
+<section id="areas" class="section" data-screen-label="Service Areas">
+  <div class="wrap areas-grid">
+    <div>
+      <span class="eyebrow">Where we work</span>
+      <h2 style="margin-top:14px;font-size:clamp(30px,4vw,46px)">Local plumbers, properly local.</h2>
+      <p style="color:var(--muted);margin-top:14px;max-width:460px">Our two vans cover the central Gold Coast every day. If you're between Main Beach and Currumbin, we're usually less than twenty minutes away.</p>
+
+      <div class="area-list" style="margin-top:28px">
+        <a href="#contact" class="area">
+          <div class="area-left">
+            <div class="pin">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="name">Surfers Paradise</div>
+              <div class="tag">QLD 4217 · core</div>
+            </div>
+          </div>
+        </a>
+        <a href="#contact" class="area">
+          <div class="area-left">
+            <div class="pin">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="name">Broadbeach</div>
+              <div class="tag">QLD 4218 · core</div>
+            </div>
+          </div>
+        </a>
+        <a href="#contact" class="area">
+          <div class="area-left">
+            <div class="pin">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="name">Mermaid Beach</div>
+              <div class="tag">QLD 4218 · HQ</div>
+            </div>
+          </div>
+        </a>
+        <a href="#contact" class="area">
+          <div class="area-left">
+            <div class="pin">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="name">Burleigh Heads</div>
+              <div class="tag">QLD 4220 · core</div>
+            </div>
+          </div>
+        </a>
+      </div>
+      <p class="area-foot">Just outside the area? <a href="#contact">Give us a call</a> — we cover Main Beach through to Palm Beach for emergency work.</p>
+    </div>
+
+    <div class="map-frame">
+      <span class="map-hat"><span class="ball"></span>Gold Coast HQ</span>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d226537.27093926776!2d153.27!3d-28.0167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b910fc46d51c8c5%3A0x402a35af3deaf50!2sGold%20Coast%20QLD!5e0!3m2!1sen!2sau!4v1700000000000"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Sunny Coast Plumbing service area — Gold Coast, QLD"
+      ></iframe>
+    </div>
+    <div class="team-row">
+      <div class="team-photo">
+        <img
+          src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1000&q=80&auto=format&fit=crop"
+          alt="Sam and Jake, owners of Sunny Coast Plumbing"
+          loading="lazy"
+          onerror="this.remove()"
+        >
+        <span class="tp-badge">Sam &amp; Jake · owners</span>
+      </div>
+      <div class="team-copy">
+        <span class="eyebrow">Meet the team</span>
+        <h3 style="margin-top:14px">Two brothers, fifteen years on the tools.</h3>
+        <p>Sam started Sunny Coast as a one-man-and-a-Hilux outfit in 2009 after a decade with a big commercial firm. His brother Jake came on full-time in 2014. Today they run a tight crew of four — every job still touched by an owner.</p>
+        <p>That's why you get the same numbers back when you call, the same faces at your door, and the same lifetime guarantee on every spanner-turn.</p>
+        <div class="team-sig">
+          <span class="div"></span>
+          <span>QBCC Lic. 15 287 442 · Master Plumbers QLD member</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== TESTIMONIALS =================== -->
+<section id="reviews" class="section" style="background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)" data-screen-label="Reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">What locals say</span>
+        <h2 style="margin-top:14px">312 reviews. 4.9 stars. Most still ring back.</h2>
+      </div>
+      <p>Real customers, real Gold Coast suburbs. We don't pay for reviews and we don't filter them.</p>
+    </div>
+
+    <div class="tst-grid">
+      <article class="tst">
+        <div class="qmark">"</div>
+        <div class="stars">★★★★★</div>
+        <blockquote>Hot water cylinder packed in on a Sunday. Sam was at the house by 9am, had a new unit installed by lunchtime, and even hosed down the patio after. Couldn't ask for more.</blockquote>
+        <div class="who">
+          <div class="av"><img src="https://ui-avatars.com/api/?name=Julia+T&background=0B2545&color=FFC93C&bold=true&size=120&font-size=0.42" alt="Julia T avatar" onerror="this.parentElement.textContent='JT'"></div>
+          <div>
+            <div class="nm">Julia T.</div>
+            <div class="sb">Surfers Paradise</div>
+          </div>
+        </div>
+      </article>
+      <article class="tst">
+        <div class="qmark">"</div>
+        <div class="stars">★★★★★</div>
+        <blockquote>Had three other plumbers quote on a slab leak — all wanted to jackhammer the lounge. These guys found it with a thermal camera in 20 minutes. Saved us thousands.</blockquote>
+        <div class="who">
+          <div class="av"><img src="https://ui-avatars.com/api/?name=Marcus+O&background=0B2545&color=FFC93C&bold=true&size=120&font-size=0.42" alt="Marcus O avatar" onerror="this.parentElement.textContent='MO'"></div>
+          <div>
+            <div class="nm">Marcus O.</div>
+            <div class="sb">Mermaid Beach</div>
+          </div>
+        </div>
+      </article>
+      <article class="tst">
+        <div class="qmark">"</div>
+        <div class="stars">★★★★★</div>
+        <blockquote>Polite, on time, gave me a fixed price upfront, and explained everything without the usual tradie eye-roll. Sunny Coast are the only plumbers we use now.</blockquote>
+        <div class="who">
+          <div class="av"><img src="https://ui-avatars.com/api/?name=Renee+P&background=0B2545&color=FFC93C&bold=true&size=120&font-size=0.42" alt="Renee P avatar" onerror="this.parentElement.textContent='RP'"></div>
+          <div>
+            <div class="nm">Renee P.</div>
+            <div class="sb">Burleigh Heads</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =================== CONTACT =================== -->
+<section id="contact" class="section contact" data-screen-label="Contact">
+  <div class="wrap contact-grid">
+    <div class="contact-left">
+      <span class="eyebrow" style="color:#fff">Book a plumber</span>
+      <h2 style="margin-top:14px;font-size:clamp(32px,4.4vw,52px)">Tell us what's leaking. We'll do the rest.</h2>
+      <p>Fill in the form and we'll text you back within 15 minutes during business hours, or call our 24/7 line for emergencies. Free quotes, fixed prices, no obligation.</p>
+
+      <div class="phone-block">
+        <div class="ph-label">24/7 emergency line</div>
+        <div class="ph-num">
+          <span class="pulse" aria-hidden="true"></span>
+          (07) 5555 1234
+        </div>
+        <div class="ph-hint">A real plumber answers — average pickup time: 11 seconds.</div>
+        <div class="extras">
+          <span class="pill">SUN · 24h</span>
+          <span class="pill">MON–SAT · 24h</span>
+          <span class="pill">PUB HOLS · 24h</span>
+        </div>
+      </div>
+    </div>
+
+    <form class="form" onsubmit="event.preventDefault(); handleSubmit(this)" aria-label="Booking enquiry">
+      <h3>Request a callback</h3>
+      <p class="form-sub">Average response time: 8 minutes between 7am – 7pm.</p>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" placeholder="Jane Citizen" required>
+        </div>
+        <div class="field">
+          <label for="f-phone">Mobile</label>
+          <input id="f-phone" name="phone" type="tel" placeholder="0400 000 000" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-service">Service needed</label>
+        <select id="f-service" name="service" required>
+          <option value="">Choose one…</option>
+          <option>Emergency — burst pipe / flood</option>
+          <option>Hot water system</option>
+          <option>Blocked drain</option>
+          <option>Leak detection</option>
+          <option>Tap or toilet repair</option>
+          <option>Gas fitting</option>
+          <option>Renovation / new build</option>
+          <option>Something else</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="f-msg">Briefly — what's going on?</label>
+        <textarea id="f-msg" name="message" placeholder="e.g. hot water's lukewarm since this morning, two-storey house in Broadbeach…"></textarea>
+      </div>
+
+      <button class="btn btn-primary submit btn-lg" type="submit">
+        Send enquiry
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+      <p class="legal">By submitting you agree to our privacy policy. We never share your details.</p>
+    </form>
+  </div>
+</section>
+
+<!-- =================== FOOTER =================== -->
+<footer data-screen-label="Footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand">
+          <span class="drop" aria-hidden="true"></span>
+          <span>Sunny Coast Plumbing</span>
+        </div>
+        <p class="foot-blurb">Family-owned plumbers serving the central Gold Coast since 2009. QBCC licensed, fully insured, lifetime workmanship guarantee.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Hot water systems</a></li>
+          <li><a href="#services">Blocked drains</a></li>
+          <li><a href="#services">Leak detection</a></li>
+          <li><a href="#services">Gas fitting</a></li>
+          <li><a href="#services">Renovations</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Service areas</h4>
+        <ul>
+          <li><a href="#areas">Surfers Paradise</a></li>
+          <li><a href="#areas">Broadbeach</a></li>
+          <li><a href="#areas">Mermaid Beach</a></li>
+          <li><a href="#areas">Burleigh Heads</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+61755551234"><strong style="color:var(--navy)">(07) 5555 1234</strong></a></li>
+          <li><a href="mailto:hello@sunnycoastplumbing.com.au">hello@sunnycoastplumbing.com.au</a></li>
+          <li>Unit 4 / 12 Markeri St<br>Mermaid Beach QLD 4218</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <div>© 2026 Sunny Coast Plumbing Pty Ltd · ABN 00 000 000 000 · QBCC Lic. 15 287 442</div>
+      <div class="socials" aria-label="Social links">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.9 3.78-3.9 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Google reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8a4 4 0 0 1 0 8"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // simple reveal-on-scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }});
+  }, {threshold: 0.12});
+  document.querySelectorAll('.section, .hero, .tst, .svc, .trust, .area').forEach(el => {
+    el.classList.add('reveal'); io.observe(el);
+  });
+
+  // form
+  function handleSubmit(form){
+    const btn = form.querySelector('button[type=submit]');
+    const orig = btn.innerHTML;
+    btn.innerHTML = 'Sending…';
+    btn.disabled = true;
+    setTimeout(()=>{
+      btn.innerHTML = '✓ Thanks — we\'ll be in touch shortly';
+      btn.style.background = '#3ED598';
+      btn.style.borderColor = '#3ED598';
+      btn.style.color = '#0A1A33';
+      form.reset();
+      setTimeout(()=>{
+        btn.innerHTML = orig;
+        btn.disabled = false;
+        btn.style.background = ''; btn.style.borderColor=''; btn.style.color='';
+      }, 3200);
+    }, 900);
+  }
+</script>
+</body>
+</html>
